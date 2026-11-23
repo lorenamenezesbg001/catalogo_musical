@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createDrawerNavigator } from "@react-navigation/drawer";
-
+import { setupDatabase } from "./database/database";
+import Cadastro from "./Screens/Cadastro";
+import Login from "./Screens/Login";
 import Home from "./Screens/Home";
 import Lista from "./Screens/Lista";
 import DetalhesAlbum from "./Screens/DetalhesAlbum";
@@ -12,6 +14,17 @@ import SobreOTema from "./Screens/SobreOTema";
 const Drawer = createDrawerNavigator();
 
 export default function App() {
+  const [db, setDb] = useState(null);
+useEffect(() => {
+  async function iniciarBanco() {
+    const banco = await setupDatabase();
+    setDb(banco);
+  }
+  iniciarBanco();
+}, []);
+if (!db) {
+  return null;
+}
   return (
     <NavigationContainer>
 
@@ -39,6 +52,28 @@ export default function App() {
             drawerLabel: "Início"
           }}
         />
+        <Drawer.Screen
+        name="Cadastro"
+        options={{
+        title: "Cadastro",
+        drawerLabel: "Criar conta"
+        }}
+        >
+        {(props) => <Cadastro {...props} db={db} />}
+        </Drawer.Screen>
+
+        <Drawer.Screen
+        name="Login"
+        options={{
+        title: "Login",
+        drawerItemStyle: {
+        display: "none"
+        }
+        }}
+        >
+        {(props) => <Login {...props} db={db} />}
+        </Drawer.Screen>
+
 
         <Drawer.Screen
           name="Lista"

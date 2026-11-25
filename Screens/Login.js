@@ -18,7 +18,7 @@ export default function Login({ navigation, db }) {
 
         if (usuario) {
             alert('Login realizado com sucesso!');
-            navigation.navigate('Lista', { usuario: usuario });
+            navigation.navigate('MeusAlbuns', { usuario: usuario });
         } else {
             alert('E-mail ou senha incorretos!');
         }

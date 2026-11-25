@@ -52,3 +52,23 @@ export const albumService = {
         );
     }
 };
+export const usuarioService = {
+
+    // Cadastrar usuário
+    async create(db, nome, email, senha) {
+        return db.runAsync(
+            'INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)',
+            [nome, email, senha]
+        );
+    },
+
+    // Realizar login
+    async login(db, email, senha) {
+        return db.getFirstAsync(
+            'SELECT * FROM usuarios WHERE email = ? AND senha = ?',
+            [email, senha]
+        );
+    }
+
+};
+

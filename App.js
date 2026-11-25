@@ -10,18 +10,23 @@ import DetalhesAlbum from "./Screens/DetalhesAlbum";
 import StackArtistas from "./Screens/StackArtistas";
 import Informacoes from "./Screens/Informacoes";
 import SobreOTema from "./Screens/SobreOTema";
+import MeusAlbuns from "./Screens/MeusAlbuns";
 
 const Drawer = createDrawerNavigator();
 
-export default function App() {
-  const [db, setDb] = useState(null);
 useEffect(() => {
   async function iniciarBanco() {
-    const banco = await setupDatabase();
-    setDb(banco);
+    try {
+      const banco = await setupDatabase();
+      setDb(banco);
+    } catch (error) {
+      console.log('Erro ao iniciar o banco:', error);
+    }
   }
+
   iniciarBanco();
 }, []);
+
 if (!db) {
   return null;
 }
@@ -121,9 +126,18 @@ if (!db) {
             drawerLabel: "Sobre o tema"
           }}
         />
+        <Drawer.Screen
+        name="MeusAlbuns"
+        options={{
+        title: "Meus Álbuns",
+        drawerLabel: "Meus Álbuns"
+    }}
+>
+    {(props) => <MeusAlbuns {...props} db={db} />}
+</Drawer.Screen>
+
 
       </Drawer.Navigator>
 
     </NavigationContainer>
   );
-}

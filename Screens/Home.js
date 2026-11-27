@@ -22,7 +22,7 @@ export default function Home({navigation}){
     onPress={() => navigation.navigate('Login')}
 >
     <Text style={styles.textoBotao}>
-        Entrar na minha conta
+        Sair
     </Text>
 </TouchableOpacity>
 
@@ -31,65 +31,51 @@ export default function Home({navigation}){
 }
 
 const styles = StyleSheet.create({
-
   container: {
-
     flex: 1,
-
     justifyContent: 'center',
-
     alignItems: 'center',
-
-    padding: 20,
-
-    backgroundColor: '#f5f5f5'
-
+    padding: 28,
+    backgroundColor: '#f5f5f5',
   },
-
-
   titulo: {
-
-    fontSize: 30,
-
-    fontWeight: 'bold',
-
-    marginBottom: 15
-
-  },
-
-
-  texto: {
-
-    fontSize: 16,
-
+    fontSize: 36,
+    fontWeight: '900',
+    color: '#673ab7',
     textAlign: 'center',
-
-    marginBottom: 30
-
+    marginBottom: 12,
+    letterSpacing: -1,
   },
-
-
+  texto: {
+    fontSize: 16,
+    color: '#555555',
+    backgroundColor: '#d8e4ed',
+    paddingVertical: 14,
+    paddingHorizontal: 22,
+    borderRadius: 20,
+    textAlign: 'center',
+    lineHeight: 23,
+    marginBottom: 40,
+    overflow: 'hidden',
+  },
   botao: {
-
     backgroundColor: '#673ab7',
-
-    paddingHorizontal: 30,
-
-    paddingVertical: 15,
-
-    borderRadius: 10
-
+    width: '100%',
+    paddingVertical: 18,
+    borderRadius: 30,
+    alignItems: 'center',
+    marginBottom: 14,
+    shadowColor: '#673ab7',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 5,
   },
-
-
   textoBotao: {
-
-    color: '#fff',
-
-    fontSize: 18,
-
-    fontWeight: 'bold'
-
-  }
-
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: '800',
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+  },
 });

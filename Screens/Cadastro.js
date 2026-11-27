@@ -77,55 +77,65 @@ export default function Cadastro({ navigation, db }) {
 }
 
 const styles = StyleSheet.create({
-
-    container: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 20,
-        backgroundColor: '#f5f5f5'
-    },
-
-    titulo: {
-        fontSize: 30,
-        fontWeight: 'bold',
-        marginBottom: 15
-    },
-
-    texto: {
-        fontSize: 16,
-        textAlign: 'center',
-        marginBottom: 30
-    },
-
-    input: {
-        width: '100%',
-        backgroundColor: '#fff',
-        padding: 15,
-        borderRadius: 10,
-        marginBottom: 15,
-        fontSize: 16
-    },
-
-    botao: {
-        backgroundColor: '#673ab7',
-        paddingHorizontal: 30,
-        paddingVertical: 15,
-        borderRadius: 10,
-        marginTop: 10
-    },
-
-    textoBotao: {
-        color: '#fff',
-        fontSize: 18,
-        fontWeight: 'bold'
-    },
-
-    link: {
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 28,
+    backgroundColor: '#f5f5f5',
+  },
+  titulo: {
+    fontSize: 34,
+    fontWeight: '900',
     color: '#673ab7',
-    fontSize: 14,
-    marginTop: 15
-}
-
-
+    marginBottom: 8,
+    letterSpacing: -0.8,
+  },
+  texto: {
+    fontSize: 15,
+    color: '#555555',
+    textAlign: 'center',
+    lineHeight: 22,
+    marginBottom: 32,
+  },
+  input: {
+    width: '100%',
+    backgroundColor: '#ffffff',
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    borderRadius: 18,
+    marginBottom: 14,
+    fontSize: 16,
+    color: '#222222',
+    borderWidth: 2,
+    borderColor: '#d8e4ed',
+  },
+  botao: {
+    backgroundColor: '#673ab7',
+    width: '100%',
+    paddingVertical: 17,
+    borderRadius: 30,
+    alignItems: 'center',
+    marginTop: 10,
+    marginBottom: 22,
+    shadowColor: '#673ab7',
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.28,
+    shadowRadius: 8,
+    elevation: 5,
+  },
+  textoBotao: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: '800',
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+  },
+  link: {
+    color: '#673ab7',
+    fontSize: 15,
+    fontWeight: '700',
+    textDecorationLine: 'underline',
+    marginTop: 6,
+  },
 });

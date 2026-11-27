@@ -88,108 +88,75 @@ export default function DetalhesAlbum({ route, navigation }) {
 
 
 const styles = StyleSheet.create({
-
   container: {
-
     flex: 1,
-
     alignItems: 'center',
-
-    padding: 25,
-
-    backgroundColor: '#f5f5f5'
-
+    padding: 24,
+    backgroundColor: '#f5f5f5',
   },
-
-
   imagem: {
-
-    width: 300,
-
-    height: 300,
-
-    borderRadius: 10,
-
-    marginBottom: 20
-
+    width: 250,
+    height: 250,
+    borderRadius: 24,
+    marginBottom: 18,
+    borderWidth: 4,
+    borderColor: '#d8e4ed',
   },
-
-
   titulo: {
-
     fontSize: 26,
-
-    fontWeight: 'bold',
-
+    fontWeight: '900',
+    color: '#222222',
     textAlign: 'center',
-
-    marginBottom: 10
-
+    marginBottom: 6,
   },
-
-
   informacao: {
-
-    fontSize: 17,
-
-    marginBottom: 5
-
+    fontSize: 14,
+    color: '#673ab7',
+    fontWeight: '800',
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+    marginBottom: 3,
   },
-
-
   sinopse: {
-
-    fontSize: 16,
-
-    textAlign: 'justify',
-
-    marginTop: 15,
-
-    marginBottom: 25
-
+    fontSize: 15,
+    color: '#222222',
+    backgroundColor: '#d8e4ed',
+    padding: 18,
+    borderRadius: 20,
+    borderLeftWidth: 5,
+    borderLeftColor: '#673ab7',
+    width: '100%',
+    textAlign: 'center',
+    lineHeight: 22,
+    marginTop: 14,
+    marginBottom: 24,
+    overflow: 'hidden',
   },
-
-
   botao: {
-
     backgroundColor: '#673ab7',
-
     width: '100%',
-
-    padding: 15,
-
-    borderRadius: 10,
-
+    paddingVertical: 16,
+    borderRadius: 30,
     alignItems: 'center',
-
-    marginBottom: 10
-
+    marginBottom: 12,
+    shadowColor: '#673ab7',
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 5,
   },
-
-
   botaoVoltar: {
-
-    backgroundColor: '#555',
-
+    backgroundColor: '#555555',
     width: '100%',
-
-    padding: 15,
-
-    borderRadius: 10,
-
-    alignItems: 'center'
-
+    paddingVertical: 15,
+    borderRadius: 30,
+    alignItems: 'center',
   },
-
-
   textoBotao: {
-
-    color: '#fff',
-
-    fontWeight: 'bold',
-
-    fontSize: 16
-
-  }
-
+    color: '#ffffff',
+    fontWeight: '800',
+    fontSize: 15,
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+  },
 });

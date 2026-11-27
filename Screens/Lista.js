@@ -142,91 +142,54 @@ export default function Lista({navigation}){
 }
 
 const styles = StyleSheet.create({
-
-
   listaContainer: {
-
     flex: 1,
-    justifyContent: 'center'
-
+    justifyContent: 'center',
+    backgroundColor: '#f5f5f5',
   },
-
-
   conteudoFlatList: {
-
-    paddingHorizontal: 15,
-
+    paddingHorizontal: 22,
     alignItems: 'center',
-    flexGrow: 0
-
+    flexGrow: 0,
   },
-
-
   listaItem: {
-
     backgroundColor: '#d8e4ed',
-
-    marginRight: 15,
-
-    padding: 15,
-
-    borderRadius: 15,
-
-    width: 240,
-
-    height: 360,
-
+    marginRight: 18,
+    padding: 18,
+    borderRadius: 26,
+    width: 265,
+    height: 410,
     flexDirection: 'column',
-
     alignItems: 'center',
-
-    elevation: 3
-
+    borderTopWidth: 6,
+    borderTopColor: '#673ab7',
+    shadowColor: '#673ab7',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.18,
+    shadowRadius: 10,
+    elevation: 5,
   },
-
-
   listaImagem: {
-
-    width: 220,
-
-    height: 220,
-
-    borderRadius: 8,
-
-    marginBottom: 15
-
+    width: 225,
+    height: 225,
+    borderRadius: 18,
+    marginBottom: 16,
+    borderWidth: 2,
+    borderColor: '#ffffff',
   },
-
-
   listaDetalhes: {
-
     width: '100%',
-
-    alignItems: 'flex-start'
-
+    alignItems: 'flex-start',
+    paddingHorizontal: 4,
   },
-
-
   textoForte: {
-
-    fontWeight: 'bold',
-
+    fontWeight: '800',
     fontSize: 14,
-
-    color: '#222',
-
-    marginBottom: 2
-
+    color: '#673ab7',
+    marginBottom: 4,
   },
-
-
   textoNormal: {
-
-    fontWeight: 'normal',
-
-    color: '#444'
-
-  }
-
-
+    fontWeight: '600',
+    color: '#222222',
+  },
 });

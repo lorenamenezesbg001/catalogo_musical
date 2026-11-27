@@ -279,99 +279,105 @@ export default function MeusAlbuns({ navigation, route, db }) {
 }
 
 const styles = StyleSheet.create({
-
-    container: {
-        flex: 1,
-        padding: 20,
-        backgroundColor: '#f5f5f5'
-    },
-
-    titulo: {
-        fontSize: 30,
-        fontWeight: 'bold',
-        marginBottom: 15,
-        textAlign: 'center'
-    },
-
-    texto: {
-        fontSize: 16,
-        textAlign: 'center',
-        marginBottom: 30
-    },
-
-    listaItem: {
-        backgroundColor: '#d8e4ed',
-        marginBottom: 15,
-        padding: 20,
-        borderRadius: 15,
-        elevation: 3
-    },
-
-    textoForte: {
-        fontWeight: 'bold',
-        fontSize: 16,
-        color: '#222',
-        marginBottom: 5
-    },
-
-    textoNormal: {
-        fontWeight: 'normal',
-        color: '#444'
-    },
-
-    input: {
-        backgroundColor: '#fff',
-        padding: 12,
-        borderRadius: 10,
-        marginBottom: 12,
-        borderWidth: 1,
-        borderColor: '#ccc',
-        fontSize: 16
-    },
-
-    botao: {
-        backgroundColor: '#673ab7',
-        padding: 15,
-        borderRadius: 10,
-        alignItems: 'center',
-        marginBottom: 25
-    },
-
-    textoBotao: {
-        color: '#fff',
-        fontSize: 16,
-        fontWeight: 'bold'
-    },
-
-    botaoEditar: {
-        backgroundColor: '#6aaff0',
-        padding: 10,
-        borderRadius: 8,
-        alignItems: 'center',
-        marginTop: 10
-    },
-
-    botaoExcluir: {
-        backgroundColor: '#d9534f',
-        padding: 10,
-        borderRadius: 8,
-        alignItems: 'center',
-        marginTop: 10
-    },
-    botaoCancelar: {
-    backgroundColor: '#777',
-    padding: 15,
-    borderRadius: 10,
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: '#f5f5f5',
+  },
+  titulo: {
+    fontSize: 30,
+    fontWeight: '900',
+    color: '#673ab7',
+    marginBottom: 10,
+    textAlign: 'center',
+    letterSpacing: -0.5,
+  },
+  texto: {
+    fontSize: 15,
+    color: '#555555',
+    textAlign: 'center',
+    marginBottom: 18,
+  },
+  listaItem: {
+    backgroundColor: '#d8e4ed',
+    marginBottom: 16,
+    padding: 20,
+    borderTopLeftRadius: 22,
+    borderBottomRightRadius: 22,
+    borderTopRightRadius: 8,
+    borderBottomLeftRadius: 8,
+    borderLeftWidth: 6,
+    borderLeftColor: '#673ab7',
+    elevation: 3,
+  },
+  textoForte: {
+    fontWeight: '800',
+    fontSize: 15,
+    color: '#673ab7',
+    marginBottom: 4,
+  },
+  textoNormal: {
+    fontWeight: '600',
+    color: '#222222',
+  },
+  input: {
+    backgroundColor: '#ffffff',
+    paddingHorizontal: 18,
+    paddingVertical: 14,
+    borderRadius: 16,
+    marginBottom: 10,
+    borderWidth: 2,
+    borderColor: '#d8e4ed',
+    fontSize: 15,
+    color: '#222222',
+  },
+  botao: {
+    backgroundColor: '#673ab7',
+    paddingVertical: 16,
+    borderRadius: 30,
     alignItems: 'center',
-    marginBottom: 15
-},
-    botaoSair: {
-    backgroundColor: '#777',
-    padding: 12,
-    borderRadius: 10,
+    marginTop: 6,
+    marginBottom: 16,
+    shadowColor: '#673ab7',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.25,
+    shadowRadius: 6,
+    elevation: 4,
+  },
+  textoBotao: {
+    color: '#ffffff',
+    fontSize: 14,
+    fontWeight: '800',
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+  },
+  botaoEditar: {
+    backgroundColor: '#6aaff0',
+    paddingVertical: 12,
+    borderRadius: 25,
     alignItems: 'center',
-    marginBottom: 20
-}
-
-
+    marginTop: 12,
+  },
+  botaoExcluir: {
+    backgroundColor: '#d9534f',
+    paddingVertical: 12,
+    borderRadius: 25,
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  botaoCancelar: {
+    backgroundColor: '#777777',
+    paddingVertical: 14,
+    borderRadius: 30,
+    alignItems: 'center',
+    marginBottom: 18,
+  },
+  botaoSair: {
+    backgroundColor: '#555555',
+    paddingVertical: 10,
+    paddingHorizontal: 18,
+    borderRadius: 25,
+    alignItems: 'center',
+    marginBottom: 16,
+  },
 });

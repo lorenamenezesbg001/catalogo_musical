@@ -105,71 +105,51 @@ export default function Artistas({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-
   container: {
-
     flex: 1,
-
-    padding: 20,
-
-    backgroundColor: "#f5f5f5"
-
+    paddingHorizontal: 20,
+    paddingTop: 22,
+    backgroundColor: '#f5f5f5',
   },
-
   titulo: {
-
-    fontSize: 28,
-
-    fontWeight: "bold",
-
-    textAlign: "center",
-
-    marginBottom: 5
-
+    fontSize: 32,
+    fontWeight: '900',
+    color: '#673ab7',
+    textAlign: 'center',
+    marginBottom: 4,
+    letterSpacing: -0.6,
   },
-
   subtitulo: {
-
-    fontSize: 16,
-
-    textAlign: "center",
-
-    color: "#555",
-
-    marginBottom: 20
-
+    fontSize: 13,
+    textAlign: 'center',
+    color: '#555555',
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+    marginBottom: 22,
   },
-
   item: {
-
-    backgroundColor: "#d8e4ed",
-
-    padding: 20,
-
-    marginBottom: 12,
-
-    borderRadius: 10,
-
-    elevation: 2
-
+    backgroundColor: '#d8e4ed',
+    paddingVertical: 18,
+    paddingHorizontal: 20,
+    marginBottom: 14,
+    borderTopLeftRadius: 22,
+    borderBottomRightRadius: 22,
+    borderTopRightRadius: 8,
+    borderBottomLeftRadius: 8,
+    borderLeftWidth: 6,
+    borderLeftColor: '#673ab7',
+    elevation: 3,
   },
-
   nome: {
-
-    fontSize: 19,
-
-    fontWeight: "bold",
-
-    marginBottom: 5
-
+    fontSize: 20,
+    fontWeight: '900',
+    color: '#222222',
+    marginBottom: 4,
   },
-
   albuns: {
-
-    fontSize: 15,
-
-    color: "#555"
-
-  }
-
+    fontSize: 14,
+    color: '#673ab7',
+    fontWeight: '700',
+  },
 });

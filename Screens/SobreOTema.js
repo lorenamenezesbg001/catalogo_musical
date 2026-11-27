@@ -34,41 +34,34 @@ export default function SobreOTema() {
 }
 
 const styles = StyleSheet.create({
-
   container: {
-
     flex: 1,
-
-    justifyContent: "center",
-
-    padding: 25,
-
-    backgroundColor: "#f5f5f5"
-
+    justifyContent: 'center',
+    padding: 24,
+    backgroundColor: '#f5f5f5',
   },
-
   titulo: {
-
-    fontSize: 28,
-
-    fontWeight: "bold",
-
-    textAlign: "center",
-
-    marginBottom: 25
-
+    fontSize: 30,
+    fontWeight: '900',
+    color: '#673ab7',
+    textAlign: 'center',
+    marginBottom: 24,
+    letterSpacing: -0.5,
   },
-
   texto: {
-
-    fontSize: 17,
-
-    textAlign: "justify",
-
-    lineHeight: 25,
-
-    marginBottom: 18
-
-  }
-
+    fontSize: 16,
+    color: '#222222',
+    backgroundColor: '#d8e4ed',
+    padding: 20,
+    borderTopLeftRadius: 22,
+    borderBottomRightRadius: 22,
+    borderTopRightRadius: 8,
+    borderBottomLeftRadius: 8,
+    borderLeftWidth: 5,
+    borderLeftColor: '#673ab7',
+    textAlign: 'justify',
+    lineHeight: 24,
+    marginBottom: 16,
+    overflow: 'hidden',
+  },
 });

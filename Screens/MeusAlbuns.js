@@ -2,11 +2,27 @@ import { useState, useEffect } from 'react';
 
 import { albumService } from '../database/database';
 
-import { StyleSheet, Text, View, FlatList, TouchableOpacity, TextInput } from 'react-native';
+import { StyleSheet, Text, View, FlatList, TouchableOpacity, TextInput, Alert } from 'react-native';
 
 export default function MeusAlbuns({ navigation, route, db }) {
 
     const usuario = route.params?.usuario;
+
+    if (!usuario) {
+    return (
+        <View style={styles.container}>
+            <Text style={styles.texto}>
+                Faça login para acessar seus álbuns.
+            </Text>
+            <TouchableOpacity
+                style={styles.botao}
+                onPress={() => navigation.navigate('Login')}
+            >
+                <Text style={styles.textoBotao}>Ir para o login</Text>
+            </TouchableOpacity>
+        </View>
+    );
+}
 
     const [albuns, setAlbuns] = useState([]);
 
@@ -78,22 +94,42 @@ export default function MeusAlbuns({ navigation, route, db }) {
 
     async function excluirAlbum(id) {
 
-        try {
+    Alert.alert(
+        'Confirmar exclusão',
+        'Tem certeza de que deseja excluir este álbum?',
 
-            await albumService.delete(db, id, usuario.id);
+        [
+            {
+                text: 'Cancelar',
+                style: 'cancel'
+            },
 
-            alert('Álbum excluído com sucesso!');
+            {
+                text: 'Excluir',
+                style: 'destructive',
 
-            const resultado = await albumService.getAll(db, usuario.id);
-            setAlbuns(resultado);
+                onPress: async () => {
 
-        } catch (error) {
+                    try {
 
-            console.log('Erro ao excluir álbum:', error);
-            alert('Erro ao excluir álbum!');
+                        await albumService.delete(db, id, usuario.id);
 
-        }
-    }
+                        alert('Álbum excluído com sucesso!');
+
+                        const resultado = await albumService.getAll(db, usuario.id);
+                        setAlbuns(resultado);
+
+                    } catch (error) {
+
+                        console.log('Erro ao excluir álbum:', error);
+                        alert('Erro ao excluir álbum!');
+
+                    }
+                }
+            }
+        ]
+    );
+}
 
     function editarAlbum(item) {
 
@@ -103,6 +139,14 @@ export default function MeusAlbuns({ navigation, route, db }) {
         setGenero(item.genero || '');
 
     }
+    function cancelarEdicao() {
+
+    setIdEdicao(null);
+    setNome('');
+    setAno('');
+    setGenero('');
+
+}
 
     useEffect(() => {
 
@@ -166,6 +210,13 @@ export default function MeusAlbuns({ navigation, route, db }) {
             <Text style={styles.titulo}>
                 Meus Álbuns
             </Text>
+            <TouchableOpacity
+    style={styles.botaoSair}
+    onPress={() => navigation.navigate('Home')}
+>
+    <Text style={styles.textoBotao}>Sair da conta</Text>
+</TouchableOpacity>
+
 
             <Text style={styles.texto}>
                 Aqui você poderá organizar sua coleção musical!
@@ -201,6 +252,16 @@ export default function MeusAlbuns({ navigation, route, db }) {
                     {idEdicao === null ? 'Cadastrar álbum' : 'Salvar alterações'}
                 </Text>
             </TouchableOpacity>
+            {idEdicao !== null && (
+    <TouchableOpacity
+        style={styles.botaoCancelar}
+        onPress={cancelarEdicao}
+    >
+        <Text style={styles.textoBotao}>
+            Cancelar edição
+        </Text>
+    </TouchableOpacity>
+)}
 
             <FlatList
                 data={albuns}
@@ -296,6 +357,21 @@ const styles = StyleSheet.create({
         borderRadius: 8,
         alignItems: 'center',
         marginTop: 10
-    }
+    },
+    botaoCancelar: {
+    backgroundColor: '#777',
+    padding: 15,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginBottom: 15
+},
+    botaoSair: {
+    backgroundColor: '#777',
+    padding: 12,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginBottom: 20
+}
+
 
 });

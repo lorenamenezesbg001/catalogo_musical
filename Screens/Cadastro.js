@@ -64,6 +64,13 @@ export default function Cadastro({ navigation, db }) {
                     Cadastrar
                 </Text>
             </TouchableOpacity>
+<TouchableOpacity
+    onPress={() => navigation.navigate('Login')}
+>
+    <Text style={styles.link}>
+        Já tem uma conta? Entrar
+    </Text>
+</TouchableOpacity>
 
         </View>
     );
@@ -112,6 +119,13 @@ const styles = StyleSheet.create({
         color: '#fff',
         fontSize: 18,
         fontWeight: 'bold'
-    }
+    },
+
+    link: {
+    color: '#673ab7',
+    fontSize: 14,
+    marginTop: 15
+}
+
 
 });

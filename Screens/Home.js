@@ -17,6 +17,15 @@ export default function Home({navigation}){
                     Ver álbuns
                 </Text>
             </TouchableOpacity>
+            <TouchableOpacity
+    style={styles.botao}
+    onPress={() => navigation.navigate('Login')}
+>
+    <Text style={styles.textoBotao}>
+        Entrar na minha conta
+    </Text>
+</TouchableOpacity>
+
         </View>
     )
 }
